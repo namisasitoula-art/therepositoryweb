@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbf9f5" />
+  <meta name="description" content="A Bloxburg building portfolio by Arisuu - custom exteriors, interiors, and full homes." />
+  <title>Arisuu | Bloxburg Builds & Interiors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf9f5;
+      --paper: #fffdfa;
+      --paper-2: #d3c6b4;
+      --ink: #2f2c24;
+      --muted: #77735f;
+      --sage: #7a7557;
+      --sage-dark: #834627;
+      --sage-pale: #eee4d7;
+      --peach: #b38b52;
+      --peach-pale: #f0e1cd;
+      --butter: #b38b52;
+      --lilac: #d3c6b4;
+      --sky: #d3c6b4;
+      --line: rgba(47, 44, 36, .15);
+      --shadow: 0 18px 55px rgba(47, 44, 36, .12);
+      --radius: 28px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(179,139,82,.13), transparent 23rem),
+        radial-gradient(circle at 88% 30%, rgba(122,117,87,.11), transparent 25rem),
+        var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: auto;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .page-progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 0; background: var(--sage-dark); z-index: 1000; }
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      padding: 13px 5vw;
+      background: rgba(251,249,245,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(78,94,75,.09);
+    }
+    .nav-wrap { max-width: 1240px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.04em; font-size: 1.03rem; white-space: nowrap; }
+    .brand-mark { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 14px 14px 14px 5px; background: var(--sage-pale); color: var(--sage-dark); font-size: 1.25rem; transform: rotate(-5deg); }
+    .brand small { display: block; margin-top: -5px; color: var(--muted); font-size: .61rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); font-size: .86rem; color: #7a7557; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .sound-toggle, .menu-toggle {
+      border: 1px solid var(--line); background: rgba(255,253,248,.8); border-radius: 999px;
+      padding: 9px 13px; font-size: .75rem; font-weight: 700; cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .sound-toggle:hover, .menu-toggle:hover { transform: translateY(-2px); background: white; }
+    .menu-toggle { display: none; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 13px 19px; border-radius: 999px; border: 1px solid transparent;
+      background: var(--sage-dark); color: #fffdfa; font-size: .86rem; font-weight: 700;
+      box-shadow: 0 8px 18px rgba(94,118,94,.18); cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(94,118,94,.23); background: #4e674e; }
+    .button.secondary { background: var(--paper); border-color: var(--line); color: var(--ink); box-shadow: none; }
+    .button.secondary:hover { background: white; }
+    .button .arrow { font-size: 1.1rem; transition: transform .2s ease; }
+    .button:hover .arrow { transform: translateX(4px); }
+    .section { padding: 100px 5vw; }
+    .inner { max-width: 1180px; margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--sage-dark); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+    .eyebrow::before { content: "✿"; color: #b38b52; font-size: 1rem; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
+    h1 { font-size: clamp(3.4rem, 6.7vw, 6.6rem); max-width: 680px; margin: 18px 0 22px; }
+    h1 em, h2 em { color: var(--sage-dark); font-weight: 500; }
+    h2 { font-size: clamp(2.5rem, 4vw, 4.2rem); margin: 12px 0 18px; }
+    h3 { font-size: 1.5rem; margin-bottom: 9px; }
+    .lead { max-width: 530px; color: #707b6e; font-size: 1.04rem; line-height: 1.85; }
+    .hero { padding: 74px 5vw 82px; position: relative; }
+    .hero-grid { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: clamp(38px, 6vw, 80px); }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-copy .lead { max-width: 490px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .tiny-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: var(--muted); font-size: .78rem; }
+    .tiny-note span { color: #b38b52; font-size: 1.05rem; }
+    .hero-art { min-height: 515px; position: relative; display: grid; place-items: center; }
+    .hero-photo { position: relative; width: min(100%, 505px); height: 430px; padding: 12px 12px 48px; background: var(--paper); border-radius: 17px 17px 8px 8px; box-shadow: var(--shadow); transform: rotate(2.4deg); z-index: 2; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .photo-caption { position: absolute; left: 20px; bottom: 12px; font-family: 'Fraunces', serif; font-size: 1rem; color: #77836f; }
+    .hero-photo-small { position: absolute; width: 190px; height: 155px; left: -12px; bottom: 10px; padding: 8px 8px 31px; background: white; border-radius: 9px; transform: rotate(-8deg); z-index: 3; box-shadow: 0 14px 35px rgba(69,78,57,.17); }
+    .hero-photo-small img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+    .small-caption { position: absolute; bottom: 4px; left: 10px; font-size: .65rem; color: #7a8575; }
+    .blob { position: absolute; border-radius: 48% 52% 61% 39% / 47% 41% 59% 53%; }
+    .blob.one { width: 360px; height: 360px; background: var(--peach-pale); top: 25px; right: -25px; transform: rotate(19deg); }
+    .blob.two { width: 115px; height: 115px; border: 1px dashed #b1bea8; bottom: 3px; right: 17px; }
+    .floating-flower { position: absolute; color: #b38b52; font-size: 2.1rem; animation: bob 5s ease-in-out infinite; }
+    .flower-a { top: 28px; left: 0; }
+    .flower-b { top: 90px; right: 3px; color: #93a68a; font-size: 1.5rem; animation-delay: -2s; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(8deg); } }
+    .hero-bottom { max-width: 1180px; margin: 5px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; color: var(--muted); font-size: .77rem; }
+    .hero-bottom .scroll-cue { display: inline-flex; align-items: center; gap: 10px; letter-spacing: .1em; text-transform: uppercase; font-size: .65rem; }
+    .scroll-line { height: 1px; width: 44px; background: #aebba6; }
+    .intro-strip { background: var(--sage-dark); color: #fffdfa; padding: 21px 5vw; }
+    .intro-strip-inner { max-width: 1180px; margin: auto; display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 17px 34px; font-size: .78rem; letter-spacing: .04em; }
+    .intro-strip span { color: #b38b52; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 39px; }
+    .section-heading .heading-copy { max-width: 650px; }
+    .section-heading p { max-width: 350px; color: var(--muted); font-size: .92rem; margin: 0 0 5px; }
+    .portfolio { background: rgba(255,253,248,.48); }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: -10px 0 29px; }
+    .filter-button { border: 1px solid var(--line); padding: 9px 16px; border-radius: 999px; background: transparent; color: #77735f; font-size: .78rem; font-weight: 700; cursor: pointer; transition: all .2s ease; }
+    .filter-button:hover { background: var(--sage-pale); }
+    .filter-button.active { background: var(--sage-dark); color: white; border-color: var(--sage-dark); }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .gallery-card { min-width: 0; background: var(--paper); border-radius: 18px; padding: 10px; box-shadow: 0 8px 25px rgba(77,83,63,.06); border: 1px solid rgba(78,94,75,.07); cursor: pointer; transition: transform .28s ease, box-shadow .28s ease; animation: cardIn .5s both; }
+    .gallery-card:hover { transform: translateY(-7px) rotate(-.4deg); box-shadow: var(--shadow); }
+    .gallery-card.is-hidden { display: none; }
+    .gallery-image-wrap { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 1.32 / 1; background: var(--paper-2); }
+    .gallery-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+    .gallery-card:hover img { transform: scale(1.055); }
+    .gallery-tag { position: absolute; top: 12px; left: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(255,253,248,.92); font-size: .59rem; font-weight: 700; color: #7a7557; letter-spacing: .1em; text-transform: uppercase; }
+    .zoom-mark { position: absolute; right: 12px; bottom: 12px; width: 33px; height: 33px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: rgba(255,253,248,.91); font-size: 1.1rem; opacity: 0; transform: translateY(5px); transition: .25s ease; }
+    .gallery-card:hover .zoom-mark { opacity: 1; transform: translateY(0); }
+    .gallery-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 7px 7px; }
+    .gallery-meta h3 { font-size: 1.13rem; margin: 0; }
+    .gallery-meta small { color: #9aa18f; font-size: .7rem; }
+    .gallery-note { margin: 0; padding: 0 7px 5px; color: var(--muted); font-size: .76rem; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .gallery-footnote { text-align: center; color: var(--muted); font-size: .78rem; margin: 28px 0 0; }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 70px; }
+    .about-art { position: relative; min-height: 450px; }
+    .about-photo { position: absolute; inset: 15px 35px 35px 0; padding: 11px 11px 42px; border-radius: 16px; background: white; transform: rotate(-2deg); box-shadow: var(--shadow); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .about-sticker { position: absolute; right: 0; bottom: 12px; width: 155px; height: 155px; display: grid; place-items: center; text-align: center; padding: 18px; color: var(--ink); background: var(--butter); border-radius: 48% 52% 45% 55% / 50% 44% 56% 50%; transform: rotate(9deg); font-family: 'Fraunces', serif; font-size: 1.2rem; line-height: 1.15; box-shadow: 0 10px 25px rgba(95,86,59,.12); }
+    .about-copy .lead { margin-bottom: 27px; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; margin: 27px 0 30px; }
+    .feature { display: flex; align-items: flex-start; gap: 10px; color: #677363; font-size: .83rem; }
+    .feature-icon { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 10px; background: var(--sage-pale); color: var(--sage-dark); }
+    .process { background: var(--peach-pale); position: relative; overflow: hidden; }
+    .process::after { content: "✿"; position: absolute; right: 4vw; top: -45px; font-size: 260px; opacity: .09; color: #834627; transform: rotate(17deg); pointer-events: none; }
+    .process .section-heading { position: relative; z-index: 1; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; position: relative; z-index: 1; }
+    .step { background: rgba(255,253,248,.76); border: 1px solid rgba(131,70,39,.12); border-radius: 19px; padding: 27px; min-height: 210px; }
+    .step-number { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 24px; border-radius: 13px; background: white; color: #834627; font-family: 'Fraunces', serif; font-size: 1.1rem; }
+    .step p { color: #7b776c; font-size: .84rem; margin: 0; }
+    .commission-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
+    .commission-copy { position: sticky; top: 120px; }
+    .commission-copy .lead { font-size: .94rem; }
+    .payment-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .payment-pills span { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,253,248,.7); color: #697665; font-size: .72rem; font-weight: 700; }
+    .gentle-note { border-left: 3px solid var(--butter); padding: 4px 0 4px 13px; color: #7b806f; font-size: .77rem; line-height: 1.65; }
+    .form-card { background: var(--paper); padding: clamp(22px, 4vw, 42px); border-radius: 25px; box-shadow: var(--shadow); border: 1px solid rgba(78,94,75,.08); }
+    .form-top { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; margin-bottom: 26px; }
+    .form-top h3 { font-size: 1.85rem; margin-bottom: 6px; }
+    .form-top p { margin: 0; color: var(--muted); font-size: .79rem; }
+    .form-sparkle { width: 45px; height: 45px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 16px; background: var(--lilac); font-size: 1.35rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 15px; }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #5a5745; font-size: .75rem; font-weight: 700; }
+    .field label span { color: #834627; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 47px; border: 1px solid #e6e5d9; border-radius: 12px; padding: 12px 13px; background: #fbfaf5; color: var(--ink); outline: none; font-size: .83rem; transition: border .2s ease, box-shadow .2s ease, background .2s ease; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #7a7557; box-shadow: 0 0 0 3px rgba(145,166,138,.15); background: white; }
+    .field input::placeholder, .field textarea::placeholder { color: #aaa18f; }
+    .form-preview { border-radius: 14px; padding: 15px 16px; background: var(--sage-pale); margin-top: 20px; }
+    .form-preview strong { display: block; margin-bottom: 5px; color: #834627; font-family: 'Fraunces', serif; font-size: 1rem; }
+    .form-preview p { color: #77735f; font-size: .76rem; margin: 0; min-height: 1.3em; }
+    .form-submit-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 21px; }
+    .form-privacy { max-width: 260px; color: #8a9284; font-size: .68rem; line-height: 1.5; margin: 0; }
+    .form-card .button { border: 0; }
+    .footer { background: #2f2c24; color: #fbf9f5; padding: 47px 5vw 25px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .footer-brand { font-family: 'Fraunces', serif; font-size: 1.6rem; letter-spacing: -.04em; }
+    .footer p { color: rgba(248,242,230,.7); font-size: .75rem; margin: 4px 0 0; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-link { font-size: .82rem; color: #b38b52; border-bottom: 1px solid rgba(242,215,154,.4); padding-bottom: 3px; }
+    .footer-bottom { max-width: 1180px; margin: 32px auto 0; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.15); display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; color: rgba(248,242,230,.55); font-size: .66rem; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; width: 45px; height: 45px; border: 0; border-radius: 16px; color: white; background: var(--sage-dark); box-shadow: var(--shadow); font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .25s ease; z-index: 50; }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .lightbox { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 25px; background: rgba(34,43,34,.82); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox-panel { position: relative; width: min(980px, 100%); max-height: 92vh; display: grid; grid-template-columns: 1fr; justify-items: center; }
+    .lightbox img { max-height: 76vh; max-width: 100%; object-fit: contain; border: 10px solid var(--paper); border-bottom-width: 48px; border-radius: 7px; box-shadow: 0 25px 80px rgba(0,0,0,.35); }
+    .lightbox-caption { color: white; margin-top: 14px; text-align: center; }
+    .lightbox-caption strong { display: block; font-family: 'Fraunces', serif; font-size: 1.3rem; }
+    .lightbox-caption span { color: rgba(255,255,255,.7); font-size: .75rem; }
+    .lightbox-close, .lightbox-nav { position: absolute; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.13); color: white; cursor: pointer; backdrop-filter: blur(8px); display: grid; place-items: center; }
+    .lightbox-close { top: -12px; right: 0; width: 42px; height: 42px; border-radius: 50%; font-size: 1.4rem; }
+    .lightbox-nav { top: 43%; width: 45px; height: 45px; border-radius: 50%; font-size: 1.5rem; }
+    .lightbox-prev { left: -60px; }
+    .lightbox-next { right: -60px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 999; opacity: 0; }
+    .cursor-ring { width: 28px; height: 28px; border: 1.5px solid #7a7557; border-radius: 50%; transform: translate(-50%,-50%); transition: width .18s ease, height .18s ease, border-color .18s ease; }
+    .cursor-ring::before, .cursor-ring::after { content: ""; position: absolute; background: #7a7557; opacity: .8; }
+    .cursor-ring::before { width: 1px; height: 7px; left: 50%; top: -5px; }
+    .cursor-ring::after { width: 7px; height: 1px; top: 50%; right: -5px; }
+    .cursor-dot { width: 5px; height: 5px; border-radius: 50%; background: #b38b52; transform: translate(-50%,-50%); }
+    body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor .gallery-card { cursor: none; }
+    body.has-custom-cursor .cursor-ring, body.has-custom-cursor .cursor-dot { opacity: 1; }
+    body.cursor-hover .cursor-ring { width: 43px; height: 43px; border-color: #834627; }
+    .toast { position: fixed; left: 50%; bottom: 25px; z-index: 500; transform: translate(-50%, 18px); padding: 11px 17px; border-radius: 999px; background: #2f2c24; color: white; font-size: .77rem; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .25s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+    .form-feedback { min-height: 1.2em; margin: 12px 0 0; color: var(--sage-dark); font-size: .78rem; line-height: 1.5; }
+    .form-feedback.error { color: #9a3e28; }
+    .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; opacity: 0 !important; left: -10000px !important; pointer-events: none !important; }
+    .form-placeholder { padding: 28px; border: 1px dashed rgba(131,70,39,.32); border-radius: 18px; background: #f7f0e7; text-align: center; }
+    .form-placeholder .placeholder-icon { font-size: 2rem; color: var(--sage-dark); margin-bottom: 10px; }
+    .form-placeholder h4 { margin: 0 0 8px; font: 600 1.4rem 'Fraunces', Georgia, serif; }
+    .form-placeholder p { max-width: 500px; margin: 0 auto 16px; color: var(--muted); font-size: .84rem; }
+    .google-form-frame { display: block; width: 100%; height: 1480px; border: 0; border-radius: 14px; background: white; }
+    .google-form-frame[hidden], .google-form-open[hidden] { display: none !important; }
+    .google-form-open { display: inline-flex; margin-top: 13px; color: var(--sage-dark); font-size: .8rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .owner-panel { max-width: 850px; margin: 0 auto; padding: clamp(24px, 4vw, 42px); border-radius: 22px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+    .owner-panel p { color: var(--muted); font-size: .84rem; max-width: 560px; margin: 8px 0 0; }
+    .owner-panel h3 { margin: 0; }
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .commission-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 28px; }
+      .hero-art { min-height: 430px; }
+      .hero-photo { width: min(88%, 505px); }
+      .about-art { min-height: 400px; }
+      .commission-copy { position: static; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { gap: 16px; font-size: .78rem; }
+    }
+    @media (max-width: 700px) {
+      .section { padding: 75px 6vw; }
+      .hero { padding: 48px 6vw 65px; }
+      .nav-wrap { flex-wrap: wrap; }
+      .menu-toggle { display: inline-flex; }
+      .nav-actions > .button { display: none; }
+      .nav-links { display: none; position: absolute; left: 5vw; right: 5vw; top: 68px; padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 13px; }
+      .nav-links.open { display: flex; }
+      .hero-art { min-height: 390px; }
+      .hero-photo { height: 355px; width: 88%; }
+      .hero-photo-small { width: 150px; height: 130px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 15px; }
+      .steps { grid-template-columns: 1fr; }
+      .commission-grid { grid-template-columns: 1fr; gap: 28px; }
+      .google-form-frame { height: 1650px; }
+      .owner-panel { align-items: flex-start; }
+      .owner-panel .button { width: 100%; }
+      .lightbox { padding: 15px; }
+      .lightbox img { border-width: 6px; border-bottom-width: 30px; }
+      .lightbox-nav { top: auto; bottom: -55px; }
+      .lightbox-prev { left: calc(50% - 55px); }
+      .lightbox-next { right: calc(50% - 55px); }
+      .lightbox-close { top: -48px; right: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(3rem, 14vw, 4.1rem); }
+      .gallery { grid-template-columns: 1fr; }
+      .feature-list { grid-template-columns: 1fr; }
+      .hero-photo { height: 310px; }
+      .hero-photo-small { left: -4px; bottom: 0; width: 130px; height: 112px; }
+      .sound-toggle { font-size: .68rem; padding: 8px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-progress" id="pageProgress"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Arisuu home">
+        <span class="brand-mark">⌂</span>
+        <span>arisuu<small>bloxburg builds & interiors</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#portfolio">the portfolio</a>
+        <a href="#about">about my builds</a>
+        <a href="#process">how it works</a>
+        <a href="#commission">request a build</a>
+        <a href="#owner-access">owner access</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♫ pop sounds: on</button>
+        <a class="button" href="#commission">let's build <span class="arrow">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">a little corner of bloxburg</span>
+          <h1>A little place to call <em>yours.</em></h1>
+          <p class="lead">Thoughtful Bloxburg homes, from the first exterior detail to the last cozy corner. Whether you love warm cottages or clean modern spaces, let's make a build that feels like you.</p>
+          <div class="hero-buttons">
+            <a class="button" href="#portfolio">peek at my builds <span class="arrow">↗</span></a>
+            <a class="button secondary" href="#commission">request a build <span class="arrow">♡</span></a>
+          </div>
+          <div class="tiny-note"><span>✿</span> custom exteriors · interiors · full homes</div>
+        </div>
+        <div class="hero-art" aria-label="A preview of a Bloxburg house build">
+          <div class="blob one"></div><div class="blob two"></div>
+          <span class="floating-flower flower-a">✿</span><span class="floating-flower flower-b">✧</span>
+          <div class="hero-photo">
+            <img src="assets/warm-cottage-garden.jpg" alt="Warm cottage-style Bloxburg house with landscaped garden and pool" />
+            <span class="photo-caption">made with a little love ♡</span>
+          </div>
+          <div class="hero-photo-small">
+            <img src="assets/blush-living-room.jpg" alt="Soft blush and cream Bloxburg living room" />
+            <span class="small-caption">the cozy details</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <span>designed in bloxburg, built with care</span>
+        <span class="scroll-cue"><span class="scroll-line"></span> scroll to explore ↓</span>
+      </div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="intro-strip-inner"><span>✿</span> cozy corners <span>✿</span> pretty exteriors <span>✿</span> thoughtful layouts <span>✿</span> your dream home, your way <span>✿</span></div>
+    </div>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <div class="heading-copy"><span class="eyebrow">the little gallery</span><h2>Some places I've <em>put together.</em></h2></div>
+          <p>A mix of the homes and spaces I've worked on. Tap any picture for a closer look, and use the filters to find your favourite kind of build.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filter portfolio pictures">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">all builds</button>
+          <button class="filter-button" type="button" data-filter="exterior" aria-pressed="false">exteriors</button>
+          <button class="filter-button" type="button" data-filter="interior" aria-pressed="false">interiors</button>
+        </div>
+        <div class="gallery" id="gallery">
+          <article class="gallery-card reveal" data-category="exterior" data-title="A cottage by the water" data-description="A warm cottage exterior with a little garden and water feature.">
+            <div class="gallery-image-wrap"><img src="assets/cottage-pond-exterior.jpg" alt="Bloxburg cottage exterior with a pond and landscaped front garden" loading="lazy"><span class="gallery-tag">exterior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>A cottage by the water</h3><small>01 / 12</small></div><p class="gallery-note">warm details · garden setting</p>
+          </article>
+          <article class="gallery-card reveal" data-category="exterior" data-title="The garden cottage" data-description="A rustic stone-and-wood home with a landscaped front yard.">
+            <div class="gallery-image-wrap"><img src="assets/warm-cottage-garden.jpg" alt="Rustic Bloxburg cottage with stone path, pool and plants" loading="lazy"><span class="gallery-tag">exterior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>The garden cottage</h3><small>02 / 12</small></div><p class="gallery-note">stone textures · outdoor space</p>
+          </article>
+          <article class="gallery-card reveal" data-category="exterior" data-title="Modern after dark" data-description="A crisp contemporary exterior with dark framing and big windows.">
+            <div class="gallery-image-wrap"><img src="assets/modern-evening-exterior.jpg" alt="Modern Bloxburg house exterior with large windows at dusk" loading="lazy"><span class="gallery-tag">exterior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>Modern after dark</h3><small>03 / 12</small></div><p class="gallery-note">modern lines · dark accents</p>
+          </article>
+          <article class="gallery-card reveal" data-category="exterior" data-title="A festive little home" data-description="A character-filled home exterior dressed up for the holidays.">
+            <div class="gallery-image-wrap"><img src="assets/festive-cottage-exterior.jpg" alt="Festive Bloxburg house exterior with seasonal decorations" loading="lazy"><span class="gallery-tag">exterior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>A festive little home</h3><small>04 / 12</small></div><p class="gallery-note">storybook rooflines · seasonal charm</p>
+          </article>
+          <article class="gallery-card reveal" data-category="exterior" data-title="The glass garden home" data-description="A spacious modern build with glass walls and carefully shaped landscaping.">
+            <div class="gallery-image-wrap"><img src="assets/glass-villa-exterior.jpg" alt="Large modern glass Bloxburg villa with sculpted landscaping" loading="lazy"><span class="gallery-tag">exterior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>The glass garden home</h3><small>05 / 12</small></div><p class="gallery-note">glass walls · clean landscaping</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="Marble and morning light" data-description="A bright open-plan lounge with marble finishes and a soft neutral palette.">
+            <div class="gallery-image-wrap"><img src="assets/marble-living-room.jpg" alt="Bright marble Bloxburg living room with floor-to-ceiling windows" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>Marble & morning light</h3><small>06 / 12</small></div><p class="gallery-note">open plan · soft neutrals</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="The everyday kitchen" data-description="A clean, practical kitchen with a breakfast island and cool neutral finishes.">
+            <div class="gallery-image-wrap"><img src="assets/modern-kitchen.jpg" alt="Modern Bloxburg kitchen with island, stools and white cabinetry" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>The everyday kitchen</h3><small>07 / 12</small></div><p class="gallery-note">kitchen details · family friendly</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="A soft welcome" data-description="A light entryway with decorative storage, plants and gentle details.">
+            <div class="gallery-image-wrap"><img src="assets/soft-entryway.jpg" alt="Elegant bright Bloxburg entryway with console table, flowers and mirror" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>A soft welcome</h3><small>08 / 12</small></div><p class="gallery-note">entryway styling · little details</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="Blush hour" data-description="A pastel living room with rounded furniture and delicate floral accents.">
+            <div class="gallery-image-wrap"><img src="assets/blush-living-room.jpg" alt="Pastel pink Bloxburg living room with floral decor and curved sofa" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>Blush hour</h3><small>09 / 12</small></div><p class="gallery-note">pastel palette · floral touches</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="A room to recharge" data-description="A bedroom and desk setup with calm grey and cream tones.">
+            <div class="gallery-image-wrap"><img src="assets/bedroom-study-space.jpg" alt="Bloxburg bedroom with desk, bed and soft neutral decor" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>A room to recharge</h3><small>10 / 12</small></div><p class="gallery-note">bedroom · study corner</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="The floral fireplace lounge" data-description="A layered living room with a fireplace, flowers and cozy seating.">
+            <div class="gallery-image-wrap"><img src="assets/floral-fireplace-lounge.jpg" alt="Cozy Bloxburg living room with fireplace and floral wallpaper" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>The floral fireplace lounge</h3><small>11 / 12</small></div><p class="gallery-note">fireplace · layered textures</p>
+          </article>
+          <article class="gallery-card reveal" data-category="interior" data-title="A little midnight calm" data-description="A moodier bedroom with deep colours, warm lighting and a cozy finish.">
+            <div class="gallery-image-wrap"><img src="assets/moody-bedroom.jpg" alt="Moody Bloxburg bedroom with dark blue grey walls and warm lighting" loading="lazy"><span class="gallery-tag">interior</span><span class="zoom-mark">↗</span></div>
+            <div class="gallery-meta"><h3>A little midnight calm</h3><small>12 / 12</small></div><p class="gallery-note">moody palette · cozy bedroom</p>
+          </article>
+        </div>
+        <p class="gallery-footnote">a few favourites from my build collection ♡</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="inner about-grid">
+        <div class="about-art reveal">
+          <div class="about-photo"><img src="assets/glass-villa-exterior.jpg" alt="Modern glass Bloxburg house surrounded by landscaped greenery" loading="lazy"></div>
+          <div class="about-sticker">little details<br>make a home<br>feel special ✿</div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">a bit about the builds</span>
+          <h2>Not just a house.<br><em>Your kind of home.</em></h2>
+          <p class="lead">I build all kinds of Bloxburg spaces, from the outside structure and landscaping to the rooms that make a house feel lived in. I love mixing styles, colours and small details to bring an idea together.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="feature-icon">⌂</span><span>Exterior design & landscaping</span></div>
+            <div class="feature"><span class="feature-icon">♡</span><span>Interior design & room styling</span></div>
+            <div class="feature"><span class="feature-icon">✿</span><span>Full homes & custom layouts</span></div>
+            <div class="feature"><span class="feature-icon">✧</span><span>Different themes, palettes & moods</span></div>
+          </div>
+          <a class="button" href="#commission">tell me your idea <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <div class="heading-copy"><span class="eyebrow">from idea to in-game</span><h2>Three little steps to <em>your build.</em></h2></div>
+          <p>Keep it simple. Tell me what you're imagining, we'll agree on the details, and then the fun part begins.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-number">01</span><h3>Send your idea</h3><p>Fill out the request form with your Roblox username, budget, preferred style and the kind of space you need.</p></article>
+          <article class="step reveal"><span class="step-number">02</span><h3>Plan the details</h3><p>I'll review your request and discuss the layout, scope, timing and payment arrangement with you before anything starts.</p></article>
+          <article class="step reveal"><span class="step-number">03</span><h3>Build time ♡</h3><p>Once everything is agreed, we can arrange the in-game build and keep in touch about the progress.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commission">
+      <div class="inner commission-grid">
+        <div class="commission-copy reveal">
+          <span class="eyebrow">commissions are open</span>
+          <h2>Let's make your dream build <em>real.</em></h2>
+          <p class="lead">Have a Pinterest-inspired cottage, a modern mansion, or just one room that needs a little love? Send over the basics and I'll get back to you.</p>
+          <div class="payment-pills"><span>♡ Bloxburg cash</span><span>✧ Robux</span><span>☼ real-life money</span></div>
+          <p class="gentle-note">Payment type and amount are discussed and agreed before a build starts. For real-money arrangements, involve a parent or guardian and never share card details, passwords or private account information in this form.</p>
+        </div>
+        <div class="form-card reveal">
+          <div class="form-top">
+            <div><h3>Build request form</h3><p>A few details so I can picture what you have in mind.</p></div>
+            <div class="form-sparkle">✿</div>
+          </div>
+          <div id="googleFormPlaceholder" class="form-placeholder">
+            <div class="placeholder-icon">✿</div>
+            <h4>Your request form is almost ready</h4>
+            <p>Create your Arisuu Google Form using the included <strong>Create-Arisuu-Google-Form.gs</strong> script, then paste its responder link into <strong>google-form-config.js</strong>. Your live Google Form will appear here.</p>
+            <a class="button secondary" href="https://forms.google.com/" target="_blank" rel="noopener">open Google Forms <span class="arrow">↗</span></a>
+          </div>
+          <iframe id="googleFormFrame" class="google-form-frame" title="Arisuu Bloxburg build request form" loading="lazy" hidden></iframe>
+          <a id="googleFormOpenLink" class="google-form-open" href="#" target="_blank" rel="noopener" hidden>Having trouble with the embedded form? Open it in a new tab ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="owner-access">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <div class="heading-copy">
+            <span class="eyebrow">owner corner</span>
+            <h2>Your private <em>requests.</em></h2>
+          </div>
+          <p>Only the Google account that owns your form can view its responses. Visitors cannot see submitted requests.</p>
+        </div>
+        <div class="owner-panel reveal">
+          <div>
+            <h3>Just for Arisuu ♡</h3>
+            <p>Open Google Forms and sign in with the same Google account you used to create the Arisuu request form. Select your form, then open its Responses tab. A response spreadsheet is also created by the setup script.</p>
+          </div>
+          <a class="button" href="https://forms.google.com/" target="_blank" rel="noopener">view my requests <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><div class="footer-brand">arisuu ♡</div><p>little houses, big ideas, lots of details.</p></div>
+      <div class="footer-links"><a class="footer-link" href="#owner-access">owner access ↗</a> <a class="footer-link" href="#home">back to the top ↑</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Arisuu · Bloxburg build portfolio</span><span>made with a little extra love ✿</span></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+      <img id="lightboxImage" src="" alt="">
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button>
+      <div class="lightbox-caption"><strong id="lightboxTitle"></strong><span id="lightboxDescription"></span></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="google-form-config.js"></script>
+  <script>
+    (() => {
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+      // Footer year and mobile navigation
+      $('#year').textContent = new Date().getFullYear();
+      const menuToggle = $('#menuToggle');
+      const navLinks = $('#navLinks');
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        menuToggle.textContent = isOpen ? '×' : '☰';
+      });
+      $$('#navLinks a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
+      }));
+
+      // Custom cozy crosshair cursor (desktop / mouse devices only)
+      const cursorRing = $('#cursorRing');
+      const cursorDot = $('#cursorDot');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.body.classList.add('has-custom-cursor');
+        let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+        window.addEventListener('mousemove', event => {
+          mouseX = event.clientX; mouseY = event.clientY;
+          cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        }, { passive: true });
+        const moveRing = () => {
+          ringX += (mouseX - ringX) * .22;
+          ringY += (mouseY - ringY) * .22;
+          cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+          requestAnimationFrame(moveRing);
+        };
+        moveRing();
+        $$('a, button, input, select, textarea, .gallery-card').forEach(el => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+      }
+
+      // A tiny synthesized bubble-pop sound. Audio only starts after a visitor interacts.
+      let soundOn = true;
+      let audioContext;
+      const soundToggle = $('#soundToggle');
+      function bubblePop() {
+        if (!soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext ||= new AudioCtx();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const now = audioContext.currentTime;
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          const filter = audioContext.createBiquadFilter();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(185, now + .13);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1500, now);
+          gain.gain.setValueAtTime(.0001, now);
+          gain.gain.exponentialRampToValueAtTime(.12, now + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, now + .16);
+          osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+          osc.start(now); osc.stop(now + .17);
+        } catch (error) { /* Sound is decorative; the site still works if audio is unavailable. */ }
+      }
+      soundToggle.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundToggle.textContent = soundOn ? '♫ pop sounds: on' : '♫ pop sounds: off';
+        soundToggle.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) bubblePop();
+      });
+      document.addEventListener('click', event => {
+        if (event.target.closest('#soundToggle')) return;
+        bubblePop();
+      }, { capture: true });
+
+      // Progress line and back-to-top button
+      const progress = $('#pageProgress');
+      const backTop = $('#backTop');
+      function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progress.style.width = `${amount}%`;
+        backTop.classList.toggle('visible', window.scrollY > 550);
+      }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Reveal sections as they enter the viewport
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      $$('.reveal').forEach(el => revealObserver.observe(el));
+
+      // Portfolio filters
+      const filterButtons = $$('.filter-button');
+      const galleryCards = $$('.gallery-card');
+      filterButtons.forEach(button => button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        galleryCards.forEach((card, index) => {
+          const shouldShow = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('is-hidden', !shouldShow);
+          if (shouldShow) {
+            card.style.animation = 'none';
+            requestAnimationFrame(() => { card.style.animation = `cardIn .42s ${Math.min(index * .035, .28)}s both`; });
+          }
+        });
+      }));
+
+      // Click-to-expand gallery with previous / next navigation
+      const lightbox = $('#lightbox');
+      const lightboxImage = $('#lightboxImage');
+      const lightboxTitle = $('#lightboxTitle');
+      const lightboxDescription = $('#lightboxDescription');
+      let currentGalleryIndex = 0;
+      function visibleCards() { return galleryCards.filter(card => !card.classList.contains('is-hidden')); }
+      function openLightbox(card) {
+        const list = visibleCards();
+        currentGalleryIndex = Math.max(0, list.indexOf(card));
+        showLightboxItem();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        $('#lightboxClose').focus();
+      }
+      function showLightboxItem() {
+        const list = visibleCards();
+        if (!list.length) return;
+        currentGalleryIndex = (currentGalleryIndex + list.length) % list.length;
+        const card = list[currentGalleryIndex];
+        const img = $('img', card);
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightboxTitle.textContent = card.dataset.title;
+        lightboxDescription.textContent = card.dataset.description;
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      galleryCards.forEach(card => card.addEventListener('click', () => openLightbox(card)));
+      $('#lightboxClose').addEventListener('click', closeLightbox);
+      $('#lightboxPrev').addEventListener('click', () => { currentGalleryIndex--; showLightboxItem(); });
+      $('#lightboxNext').addEventListener('click', () => { currentGalleryIndex++; showLightboxItem(); });
+      lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') { currentGalleryIndex--; showLightboxItem(); }
+        if (event.key === 'ArrowRight') { currentGalleryIndex++; showLightboxItem(); }
+      });
+
+      // Load the owner-created Google Form inside the request card.
+      // The responder URL belongs in google-form-config.js; no private credentials go here.
+      const googleFormUrl = String(window.ARISUU_GOOGLE_FORM_URL || '').trim();
+      const googleFormFrame = $('#googleFormFrame');
+      const googleFormPlaceholder = $('#googleFormPlaceholder');
+      const googleFormOpenLink = $('#googleFormOpenLink');
+
+      if (googleFormUrl && !googleFormUrl.includes('PASTE_YOUR_GOOGLE_FORM_RESPONDER_URL_HERE')) {
+        try {
+          const parsedFormUrl = new URL(googleFormUrl);
+          if (parsedFormUrl.protocol !== 'https:' || parsedFormUrl.hostname !== 'docs.google.com' || !parsedFormUrl.pathname.includes('/forms/')) {
+            throw new Error('Use the Google Forms responder URL copied from the Send/Publish option.');
+          }
+          parsedFormUrl.searchParams.set('embedded', 'true');
+          googleFormFrame.src = parsedFormUrl.toString();
+          googleFormFrame.hidden = false;
+          googleFormPlaceholder.hidden = true;
+          googleFormOpenLink.href = googleFormUrl;
+          googleFormOpenLink.hidden = false;
+        } catch (error) {
+          googleFormPlaceholder.querySelector('p').textContent = error.message;
+        }
+      }
+
+    })();
+  </script>
+</body>
+</html>
